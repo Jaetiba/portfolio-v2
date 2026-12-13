@@ -1,0 +1,129 @@
+.main,
+.minor,
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 15px var(--body);
+  white-space: nowrap;
+}
+.main,
+.minor {
+  --face: var(--ink);
+  --reverse: var(--stone);
+  color: var(--face);
+}
+.main[data-dark="true"],
+.minor[data-dark="true"] {
+  --face: var(--stone);
+  --reverse: var(--ink);
+}
+.main {
+  position: relative;
+  isolation: isolate;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 2px;
+  border: 1px solid var(--face);
+}
+.main::before,
+.link span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--face);
+  transform: scaleY(0);
+  transform-origin: top;
+  z-index: -1;
+}
+.main:is(:hover, :focus-visible) {
+  color: var(--reverse);
+}
+.main:is(:hover, :focus-visible)::before {
+  transform: scaleY(1);
+}
+.minor {
+  height: 44px;
+}
+.staticLabel {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .minor .roll { display: none; }
+  .staticLabel { display: inline; line-height: 1.2; }
+}
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.2;
+  white-space: pre;
+}
+.roll span {
+  position: relative;
+}
+.icons {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+}
+.icons svg {
+  grid-area: 1 / 1;
+}
+.icons svg:last-child {
+  transform: translateY(-100%);
+}
+.link {
+  justify-content: space-between;
+}
+.link span {
+  position: relative;
+}
+.link span::after {
+  inset: auto 0 -3px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  z-index: auto;
+}
+.link:is(:hover, :focus-visible) span::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .main {
+    transition: color 300ms var(--ease) 80ms;
+  }
+  .main::before {
+    transition: transform 550ms var(--ease);
+  }
+  .roll span::before {
+    content: attr(data-c);
+    position: absolute;
+    top: -100%;
+    left: 0;
+  }
+  .roll span {
+    transition: transform 500ms var(--ease);
+  }
+  .icons svg {
+    transition: transform 500ms var(--ease) 80ms;
+  }
+  .minor:is(:hover, :focus-visible) .roll span,
+  .minor:is(:hover, :focus-visible) .icons svg:first-child {
+    transform: translateY(100%);
+  }
+  .minor:is(:hover, :focus-visible) .icons svg:last-child {
+    transform: translateY(0);
+  }
+  .main:is(:hover, :focus-visible) svg,
+  .link:is(:hover, :focus-visible) svg {
+    transform: translateX(4px);
+  }
+  .main svg,
+  .link span::after,
+  .link svg {
+    transition: transform 500ms var(--ease);
+  }
+}

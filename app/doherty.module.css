@@ -1,0 +1,144 @@
+.guide {
+  --edge: 28px;
+  position: fixed;
+  right: var(--edge);
+  bottom: var(--edge);
+  z-index: 3;
+  font-size: 14px;
+}
+.avatar,
+.panel form button {
+  background: var(--ink);
+  color: var(--stone);
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.launch {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 9px;
+  border: 1px solid #c9c7c1;
+  border-radius: 999px;
+  color: var(--graphite);
+  font-weight: 500;
+}
+.launch span {
+  max-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-indent: 9px;
+}
+.launch:is(:hover, :focus-visible) {
+  border-color: var(--ink);
+}
+.launch:is(:hover, :focus-visible) span {
+  max-width: 112px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .launch span {
+    transition: max-width 500ms var(--ease);
+  }
+}
+.panel {
+  position: absolute;
+  right: 0;
+  bottom: 52px;
+  width: min(360px, 100vw - 2 * var(--edge));
+  max-height: calc(100dvh - 52px - 2 * var(--edge));
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  box-shadow: 0 18px 54px rgb(30 30 30/0.32);
+  overflow: auto;
+}
+.panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+.panel header,
+.panel form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  flex: none;
+}
+.panel header {
+  border-bottom: 1px solid var(--hairline);
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.panel strong {
+  font: 600 19px var(--heading);
+}
+.panel header p {
+  font-size: 12px;
+  color: var(--graphite);
+  margin-top: 3px;
+}
+.panel small {
+  background: var(--stone);
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+.panel header button,
+.panel form button {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.body {
+  padding: 18px;
+  overflow: auto;
+  min-height: 100px;
+  line-height: 1.45;
+  overscroll-behavior: contain;
+}
+.body p,
+.body button {
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+.body p {
+  background: var(--stone);
+  width: fit-content;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.body p[data-role="user"],
+.body button:hover {
+  background: var(--ink);
+  color: var(--stone);
+  margin-left: auto;
+}
+.body > div {
+  margin: 20px 0 10px;
+}
+.body button {
+  display: block;
+  text-align: left;
+  border: 1px solid var(--hairline);
+  width: 100%;
+}
+.panel form {
+  border-top: 1px solid var(--hairline);
+}
+.panel input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font: 400 16px var(--body);
+  color: var(--ink);
+}
+.panel input::placeholder {
+  color: var(--graphite);
+}

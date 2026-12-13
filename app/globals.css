@@ -1,0 +1,54 @@
+:root {
+  --ease: cubic-bezier(.7, 0, .2, 1);
+  --night: #1e1e1e;
+  --ink: #1e1e1e;
+  --graphite: #57554f;
+  --ash: #a3a09a;
+  --stone: #efeeeb;
+  --paper: #fafaf8;
+  --hairline: #dcdad5;
+  --focus: #767470;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+p {
+  margin: 0;
+}
+body {
+  background: var(--night);
+  color: var(--stone);
+  font-family: var(--body), sans-serif;
+}
+button,
+a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+::selection {
+  background: var(--ink);
+  color: var(--stone);
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.label {
+  font-size: 12px;
+  font-family: var(--body), sans-serif;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
