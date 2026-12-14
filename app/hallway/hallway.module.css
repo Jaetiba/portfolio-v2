@@ -1,0 +1,468 @@
+.tour {
+  height: 1000vh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: clip;
+  background: var(--pad);
+  isolation: isolate;
+  perspective: 1100px;
+  perspective-origin: 50% 46%;
+  color: var(--ink);
+}
+.tile {
+  backface-visibility: hidden;
+}
+.room {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.room > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.room > div {
+  pointer-events: none;
+}
+/* Keep blending local so Chromium does not flatten the entire 3D scene. */
+.spot {
+  opacity: 0;
+  isolation: isolate;
+  -webkit-mask-image: linear-gradient(transparent, var(--ink) 22%);
+  mask-image: linear-gradient(transparent, var(--ink) 22%);
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    ellipse 50% 52% at 50% 16%,
+    rgba(250, 248, 238, 0.7),
+    transparent 70%
+  );
+}
+.door,
+.sign,
+.far,
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.door {
+  justify-content: space-between;
+  padding-top: 20px;
+}
+.sign {
+  gap: 6px;
+}
+.sign strong,
+.far strong {
+  font: 600 28px/32px var(--heading);
+  padding-bottom: 4px;
+  background: linear-gradient(var(--ink), var(--ink)) bottom left/0 2px
+    no-repeat;
+}
+.door[aria-expanded="true"] strong {
+  background-size: 100% 2px;
+}
+.arch {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 300px;
+  height: 560px;
+  border-radius: 150px 150px 0 0;
+  background: linear-gradient(#f4f3f0, #eae8e4 70%, #dedcd7);
+  box-shadow:
+    inset 0 0 0 1px var(--hairline),
+    inset 0 34px 60px -24px rgb(30 30 30/0.28),
+    inset 0 -40px 50px -30px rgb(30 30 30/0.16);
+  padding-bottom: 46px;
+}
+.art {
+  display: block;
+  position: relative;
+  width: 196px;
+  aspect-ratio: 5/7;
+  border-radius: 2px;
+  overflow: hidden;
+  --card-bg: var(--ink);
+  background: var(--card-bg);
+  color: var(--stone);
+}
+.art[data-light="true"] {
+  --card-bg: var(--stone);
+  color: var(--ink);
+}
+.art[data-dim="true"] {
+  opacity: 0.78;
+  filter: blur(1px) brightness(0.9);
+}
+.art > span {
+  position: absolute;
+  inset: 14px;
+  padding: 0;
+}
+.text {
+  justify-content: flex-end;
+  gap: 16px;
+}
+.text h2,
+.plaque h2,
+.next h2 {
+  font: 600 46px/1.06 var(--heading);
+  letter-spacing: -0.015em;
+  margin: 0;
+  max-width: 15ch;
+}
+.text p {
+  max-width: 44ch;
+  font-size: 19px;
+  line-height: 1.5;
+}
+.text p,
+.sign > span,
+.text > span,
+.far small,
+.plaque > div,
+.plaque > span {
+  color: var(--graphite);
+}
+.far {
+  gap: 8px;
+}
+.far strong {
+  font-size: 22px;
+  line-height: 26px;
+}
+.far .arch {
+  width: 240px;
+  height: 440px;
+  background:
+    var(--dots) 11px 11px/22px 22px,
+    linear-gradient(#f1f0ed, var(--hairline));
+}
+.far small {
+  font-size: 15px;
+}
+.entrance,
+.next {
+  position: absolute;
+  inset: 0;
+}
+.entrance {
+  z-index: 1;
+  transform: translate3d(0, var(--hero-y, 0vh), 0);
+}
+.entrance[inert] {
+  display: none;
+}
+.plaque {
+  position: absolute;
+  right: max(24px, 4vw);
+  top: 50%;
+  width: min(360px, 34vw);
+  transform: translate(24px, -50%);
+  opacity: 0;
+  visibility: hidden;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 26px;
+  box-shadow: 0 30px 60px -30px rgb(30 30 30/0.45);
+  line-height: 1.45;
+  max-height: 80dvh;
+  overflow: auto;
+}
+.plaque[data-show="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+.plaque h2 {
+  margin: 8px 0 2px;
+  font-size: 34px;
+}
+.plaque > div {
+  font-size: 15px;
+}
+.plaque hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 16px 0;
+}
+.plaque p {
+  margin-bottom: 20px;
+}
+.hud {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-radius: 99px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  padding: 12px 20px;
+  color: var(--graphite);
+  font-size: 14px;
+  text-align: center;
+  width: max-content;
+  max-width: 94vw;
+}
+.hud button {
+  width: 44px;
+  height: 44px;
+  display: none;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+}
+.next:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  opacity: var(--next);
+  background:
+    var(--dots) 11px 11px/22px 22px,
+    var(--pad);
+  text-align: center;
+}
+@media (max-width: 759px) {
+  .plaque {
+    inset: auto 12px 78px;
+    width: auto;
+    transform: translateY(24px);
+    padding: 14px 18px;
+    max-height: 39dvh;
+  }
+  .plaque[data-show="true"] {
+    transform: none;
+  }
+  .plaque h2 {
+    font-size: 26px;
+    margin: 0;
+  }
+  .plaque p,
+  .hud span {
+    display: none;
+  }
+  .plaque hr {
+    margin: 8px 0;
+  }
+  .plaque > div {
+    font-size: 13px;
+  }
+  .hud {
+    bottom: 10px;
+    padding: 4px;
+  }
+  .hud button {
+    display: grid;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .room[data-turn] {
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .door[aria-expanded="true"] .arch > span {
+    transform: scale(1.05);
+  }
+  .sign strong {
+    transition: background-size 0.5s var(--ease);
+  }
+  .arch > span {
+    transition: transform 0.7s var(--ease);
+  }
+  .art {
+    transition:
+      opacity 0.45s var(--ease),
+      filter 0.45s var(--ease);
+  }
+  .plaque {
+    transition:
+      opacity 0.45s var(--ease),
+      transform 0.55s var(--ease);
+  }
+}
+
+.room:not([data-open]) > [data-behind] {
+  display: none;
+}
+.room[data-past] > [data-moving] {
+  visibility: hidden;
+}
+.door > .shade,
+.text > .shade,
+.far > .shade,
+.seg > .shade {
+  inset: -2px;
+  z-index: 3;
+}
+.spot.on {
+  opacity: 0.9;
+}
+.shade {
+  will-change: opacity;
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  pointer-events: none;
+}
+.lintel {
+  background:
+    linear-gradient(
+      rgb(87 85 79/0.55),
+      rgb(87 85 79/0.18) 32%,
+      transparent 81%
+    ),
+    linear-gradient(#cfcdc7, #efeeeb);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+}
+.lintel strong {
+  font: 600 44px/1 var(--heading);
+}
+.jamb,
+.jamb .shade {
+  box-shadow:
+    inset 0 0 0 2px var(--graphite),
+    inset 0 0 0 10px var(--hairline),
+    inset 0 0 0 14px var(--ash);
+  background: none;
+}
+.jamb .shade {
+  box-shadow: inset 0 0 0 15px var(--ink);
+}
+.leaf {
+  display: grid;
+  grid-template-rows: 1.4fr 1fr;
+  gap: 26px;
+  padding: 44px;
+  background: var(--ink);
+}
+.leaf i {
+  border: 2px solid #3a3936;
+}
+.leaf span {
+  position: absolute;
+  top: 48%;
+  width: 6px;
+  height: 82px;
+  border-radius: 4px;
+  background: var(--ash);
+}
+.seam {
+  background: var(--paper);
+  box-shadow: 0 0 28px 6px rgb(250 250 248/0.45);
+  opacity: var(--seam, 0);
+}
+.glow {
+  isolation: isolate;
+  opacity: 0;
+}
+.glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 50% 46% at 50% 30%,
+    rgba(255, 250, 236, 0.55),
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+.wash,
+.exit {
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wash {
+  position: fixed;
+  z-index: 3;
+}
+.exit {
+  position: absolute;
+  background: var(--ink);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spot {
+    transition: opacity 0.7s var(--ease);
+  }
+  .room[data-walking] {
+    transition: transform 1.4s cubic-bezier(0.55, 0, 0.25, 1);
+  }
+}
+.flash {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+}
+.flash[data-walking="true"] {
+  pointer-events: auto;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flash {
+    transition: opacity 0.6s var(--ease);
+  }
+  .flash[data-walking="true"] {
+    transition-delay: 0.8s;
+  }
+}
+/* Match the backing behind the curved wall to its light level, so
+   subpixel gaps between projected tiles never show the bright stage. */
+.room[data-open]::before {
+  content: "";
+  position: absolute;
+  width: 3200px;
+  height: 2400px;
+  transform: translate3d(-1600px, -1200px, -1104px) scale(4);
+  pointer-events: none;
+  background: var(--ink);
+  opacity: var(--behind, 1);
+}
+.tile > .shade {
+  inset: -1px;
+}
+/* Give the floating exhibits their own wall surface during the reveal.
+   Otherwise their shade darkens the already shaded wall a second time. */
+.room :is(.door, .text, .far)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: min(1, calc(3 * var(--behind, 1)));
+  background:
+    linear-gradient(rgb(87 85 79/0.55), rgb(87 85 79/0.18) 7%, transparent 18%),
+    linear-gradient(#cfcdc7, #efeeeb 28%, #f1f0ed 70%, #e2e0db 94%, #cfcdc7);
+  background-size: 100% 900px;
+  background-position: bottom;
+}
+.room .text::before {
+  background-position: 0 -38px;
+}

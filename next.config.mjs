@@ -1,1 +1,3 @@
-export default { devIndicators: false };
+const nextConfig = { devIndicators: false };
+
+export default nextConfig;

@@ -1,0 +1,145 @@
+.page {
+  background: var(--stone);
+  color: var(--ink);
+  min-height: 100dvh;
+  padding: 56px 24px 120px;
+}
+.article {
+  max-width: 680px;
+  margin: auto;
+  position: relative;
+}
+.article header {
+  margin-top: 48px;
+}
+.article h1,
+.article h2,
+.article h3 {
+  font: 600 40px/1.15 var(--heading);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.article h2 {
+  font-size: 26px;
+}
+.article h3 {
+  font-size: 20px;
+  margin-top: 28px;
+}
+.article p {
+  font-size: 17px;
+  line-height: 1.65;
+  margin-top: 14px;
+}
+.summary,
+.time,
+.article dt,
+.article figcaption {
+  color: var(--graphite);
+}
+.article .time,
+.article figcaption {
+  font-size: 14px;
+}
+.article dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 16px;
+  padding-block: 24px;
+  border-block: 1px solid var(--hairline);
+  margin: 32px 0 0;
+}
+.article dd {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.article .outcome {
+  padding: 20px 24px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  margin-top: 24px;
+}
+.article section {
+  margin-top: 72px;
+  scroll-margin-top: 48px;
+}
+.article figure {
+  margin: 28px 0 0;
+}
+.article img,
+.article video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(86vh, 820px);
+  object-fit: contain;
+  background: var(--paper);
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.article figcaption {
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.article footer {
+  margin-top: 72px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.article a:focus-visible {
+  outline: 2px solid var(--ink);
+}
+.contents {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .contents {
+    display: grid;
+    position: sticky;
+    top: 120px;
+    height: 0;
+    width: 170px;
+    margin-left: -220px;
+    gap: 16px;
+    font-size: 15px;
+    justify-items: start;
+  }
+  .contents a {
+    color: var(--ash);
+  }
+  .contents a[aria-current],
+  .contents a:is(:hover, :focus-visible) {
+    color: var(--ink);
+  }
+}
+@media (max-width: 759px) {
+  .page {
+    padding: 24px 20px 96px;
+  }
+  .article dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: rise 0.6s var(--ease) both;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

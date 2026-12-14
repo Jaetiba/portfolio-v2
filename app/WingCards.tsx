@@ -4,14 +4,14 @@ import { gsap } from "gsap";
 import { svgRoot, retour, zenvyra, looksie, teardowns } from "./wingAnimations";
 import s from "./nav.module.css";
 
-const wings = [
+export const wingDrawings = [
   ["Retour", retour],
   ["Zenvyra", zenvyra],
   ["Looksie", looksie],
   ["Teardowns", teardowns],
 ] as const;
 
-function WingVisual({
+export function WingVisual({
   draw,
   play,
   reduced,
@@ -20,7 +20,7 @@ function WingVisual({
   play: boolean;
   reduced: boolean;
 }) {
-  const host = useRef<HTMLDivElement>(null);
+  const host = useRef<HTMLSpanElement>(null);
   const timeline = useRef<gsap.core.Timeline | null>(null);
   useLayoutEffect(() => {
     const root = svgRoot();
@@ -42,16 +42,10 @@ function WingVisual({
     else animation.pause();
   }, [play, reduced]);
 
-  return <div ref={host} className={s.visual} aria-hidden="true" />;
+  return <span ref={host} className={s.visual} aria-hidden="true" />;
 }
 
-export default function WingCards({
-  open,
-  visitWing,
-}: {
-  open: boolean;
-  visitWing: () => void;
-}) {
+export default function WingCards({ open }: { open: boolean }) {
   const row = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -109,27 +103,17 @@ export default function WingCards({
 
   return (
     <div ref={row} className={s.posters}>
-      {wings.map(([name, draw], i) => (
+      {wingDrawings.map(([name, draw], i) => (
         <div key={name} className={s.slot}>
           <a
-            href="#hallway"
+            href={"/wings/" + name.toLowerCase()}
+            data-journey
             className={s.poster}
             data-active={active === i}
             onPointerEnter={(event) => {
               if (event.pointerType !== "touch") setActive(i);
             }}
             onFocus={() => setActive(i)}
-            onClick={(event) => {
-              if (
-                event.metaKey ||
-                event.ctrlKey ||
-                event.shiftKey ||
-                event.altKey
-              )
-                return;
-              event.preventDefault();
-              visitWing();
-            }}
           >
             <span className="label">Wing 0{i + 1}</span>
             <WingVisual

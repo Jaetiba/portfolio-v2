@@ -46,7 +46,6 @@
   z-index: 5;
 }
 .actions,
-.toggle,
 .email {
   display: flex;
   align-items: center;
@@ -55,29 +54,12 @@
   gap: 28px;
   margin-left: auto;
 }
-.toggle {
-  height: 44px;
-  gap: 10px;
-  font: 500 15px var(--body);
-}
-.toggle[data-fixed="true"] {
-  position: fixed;
-  top: 28px;
-  left: var(--edge);
-  background: rgb(30 30 30/0.92);
-  box-shadow: 0 0 0 8px rgb(30 30 30/0.92);
-}
-.burger {
-  width: 21px;
-  height: 8px;
-  border-block: 1.5px solid;
-}
 .menu {
   position: fixed;
   inset: 0;
   z-index: 1;
   color: var(--ink);
-  background-color: #d9d7d2;
+  background-color: var(--pad);
   background-image: radial-gradient(
     circle,
     rgba(30, 30, 30, 0.2) 1px,
@@ -150,6 +132,7 @@
   letter-spacing: -0.04em;
 }
 .visual {
+  display: block;
   flex: 1;
   min-height: 0;
   padding: 12px 0 8px;
@@ -316,4 +299,51 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet .row,
+  .slot,
+  .strip,
+  .back {
+    opacity: 1;
+  }
+}
+
+.controls {
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding-inline: 16px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.index {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  font: 500 15px var(--body);
+}
+.sheet .index {
+  margin-left: 20px;
+}
+@media (max-width: 520px) {
+  .controls {
+    padding-inline: 8px;
+    gap: 10px;
+  }
+  .sheet .index {
+    margin-left: 12px;
+  }
+  .actions a:last-child {
+    padding-inline: 12px;
+    gap: 6px;
+  }
+}
+.controls[data-fixed="true"] {
+  position: fixed;
+  top: 28px;
+  left: var(--edge);
 }

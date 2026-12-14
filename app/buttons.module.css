@@ -49,8 +49,13 @@
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .minor .roll { display: none; }
-  .staticLabel { display: inline; line-height: 1.2; }
+  .minor .roll {
+    display: none;
+  }
+  .staticLabel {
+    display: inline;
+    line-height: 1.2;
+  }
 }
 .roll {
   display: inline-flex;
@@ -106,11 +111,12 @@
   }
   .roll span {
     transition: transform 500ms var(--ease);
+    transition-delay: calc(var(--i) * 18ms);
   }
   .icons svg {
     transition: transform 500ms var(--ease) 80ms;
   }
-  .minor:is(:hover, :focus-visible) .roll span,
+  :is(a, button):is(:hover, :focus-visible) .roll span,
   .minor:is(:hover, :focus-visible) .icons svg:first-child {
     transform: translateY(100%);
   }
@@ -126,4 +132,8 @@
   .link svg {
     transition: transform 500ms var(--ease);
   }
+}
+
+.minor[data-back="true"] .icons {
+  order: -1;
 }

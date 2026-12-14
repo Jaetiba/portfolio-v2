@@ -1,32 +1,26 @@
 import { useEffect, useRef, useState } from "react";
-import { Copy, X } from "lucide-react";
-import { MainButton, MinorButton, TextLink } from "./Buttons";
+import MenuToggle from "../components/nav/MenuToggle";
+import { Copy } from "lucide-react";
+import { MainButton, MinorButton, RollLabel, TextLink } from "./Buttons";
 import WingCards from "./WingCards";
 import s from "./nav.module.css";
 
-const email = "nadetiba@gmail.com";
-const profiles = {
-  LinkedIn: "https://linkedin.com/in/nifemi-adetiba-b17476321",
-  Contra:
-    "https://contra.com/jaetiba_mmfieswk?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=jaetiba_mmfieswk",
-  X: "https://x.com/nifemi_adetiba",
-  Instagram: "https://www.instagram.com/bakedbynifemi/",
-};
+import { email, profiles, cv, booking } from "../content/site";
+import Link from "next/link";
+
+function IndexLink() {
+  return (
+    <Link href="/" className={s.index} aria-label="Index">
+      <RollLabel label="Index" />
+    </Link>
+  );
+}
 
 function Actions({ dark = false }: { dark?: boolean }) {
   return (
     <div className={s.actions}>
-      <MinorButton
-        dark={dark}
-        label="Download CV"
-        href="/Nifemi_Adetiba_CV.pdf"
-        download
-      />
-      <MainButton
-        dark={dark}
-        label="Book a call"
-        href="https://calendly.com/nadetiba/30min"
-      />
+      <MinorButton dark={dark} label="Download CV" href={cv} download />
+      <MainButton dark={dark} label="Book a call" href={booking} />
     </div>
   );
 }
@@ -85,17 +79,16 @@ export function EntranceNav({
 }) {
   return (
     <header className={s.row}>
-      <button
-        className={s.toggle}
-        data-fixed={past}
-        ref={trigger}
-        aria-expanded={open}
-        aria-controls="menu"
-        onClick={show}
-      >
-        <span className={s.burger} />
-        Menu
-      </button>
+      <div className={s.controls} data-fixed={past}>
+        <MenuToggle
+          variant="menu"
+          ref={trigger}
+          expanded={open}
+          controls="menu"
+          onClick={show}
+        />
+        <IndexLink />
+      </div>
       <Actions dark />
     </header>
   );
@@ -104,12 +97,10 @@ export function EntranceNav({
 export function MenuPanel({
   open,
   close,
-  visitWing,
   panel,
 }: {
   open: boolean;
   close: () => void;
-  visitWing: () => void;
   panel: React.RefObject<HTMLElement | null>;
 }) {
   return (
@@ -124,18 +115,16 @@ export function MenuPanel({
       <div className={s.sheet}>
         <h1 className={s.menuTitle}>Portfolio menu</h1>
         <div className={s.row}>
-          <button
-            className={s.toggle}
-            aria-expanded={open}
-            aria-controls="menu"
+          <MenuToggle
+            variant="close"
+            expanded={open}
+            controls="menu"
             onClick={close}
-          >
-            <X size={22} />
-            Close
-          </button>
+          />
+          <IndexLink />
           <Actions />
         </div>
-        <WingCards open={open} visitWing={visitWing} />
+        <WingCards open={open} />
         <Contact />
       </div>
     </nav>

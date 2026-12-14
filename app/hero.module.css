@@ -3,7 +3,8 @@
   background: var(--night);
   height: 100svh;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 16vh;
   display: grid;
   place-items: center;
   align-content: center;
@@ -107,5 +108,13 @@
   }
   .cue {
     gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name span {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
   }
 }

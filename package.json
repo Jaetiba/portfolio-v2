@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
   },
   "repository": {
     "type": "git",
@@ -31,7 +33,9 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
     "playwright-core": "^1.66.0",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3"
   }
 }

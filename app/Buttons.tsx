@@ -1,15 +1,28 @@
-import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import s from "./buttons.module.css";
 
 type Props = {
   label: string;
   href: string;
   dark?: boolean;
+  journey?: boolean;
 };
 
-export function MainButton({ label, href, dark }: Props) {
+export function MainButton({
+  label,
+  href,
+  dark,
+  journey,
+  onClick,
+}: Props & { onClick?: React.MouseEventHandler<HTMLAnchorElement> }) {
   return (
-    <a href={href} data-dark={dark} className={s.main}>
+    <a
+      href={href}
+      data-journey={journey || undefined}
+      data-dark={dark}
+      onClick={onClick}
+      className={s.main}
+    >
       {label}
       <ArrowRight size={18} aria-hidden />
     </a>
@@ -23,7 +36,7 @@ export function RollLabel({ label }: { label: string }) {
         <span
           key={index}
           data-c={character}
-          style={{ transitionDelay: `${index * 18}ms` }}
+          style={{ "--i": index } as React.CSSProperties}
         >
           {character}
         </span>
@@ -37,12 +50,16 @@ export function MinorButton({
   href,
   dark,
   download = false,
-}: Props & { download?: boolean }) {
-  const Icon = download ? Download : ArrowRight;
+  journey,
+  back = false,
+}: Props & { download?: boolean; back?: boolean }) {
+  const Icon = download ? Download : back ? ArrowLeft : ArrowRight;
   return (
     <a
       href={href}
       download={download}
+      data-journey={journey || undefined}
+      data-back={back}
       aria-label={label}
       data-dark={dark}
       className={s.minor}

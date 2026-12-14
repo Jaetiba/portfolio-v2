@@ -130,7 +130,7 @@ export default function Doherty({ room }: { room: string }) {
         </header>
         <div className={s.body} ref={history}>
           <p>Hey, ask away.</p>
-          <div className="label">You're in {room}</div>
+          <div className="label">You&apos;re in {room}</div>
           {suggestions(room).map((q) => (
             <button key={q} disabled={busy} onClick={() => ask(q)}>
               {q}

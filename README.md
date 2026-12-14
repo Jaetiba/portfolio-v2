@@ -1,12 +1,12 @@
 # Nifemi Adetiba — Product design portfolio
 
-A museum-inspired portfolio built with Next.js App Router, TypeScript and CSS Modules. The entrance pairs an animated headline with a monochrome portrait. Move the pointer over the portrait or tap it to reveal the colour photograph.
+The index at `/` links directly to three projects and three teardowns. Each reading page under `/work` uses the same content as its museum counterpart. Edit the introduction, availability and contact details in `content/site.ts`.
 
-Open **Menu** to explore four animated posters for Retour, Zenvyra, Looksie and Teardowns. The menu also includes the CV download, booking link and contact details.
+Visit `/museum` and open **Menu** to explore four animated posters for Retour, Zenvyra, Looksie and Teardowns. The menu also includes the CV download, booking link and contact details.
 
 ## Run locally
 
-Use Node.js 24 and npm. From the repository root, run
+Use Node.js 22 (see `.nvmrc`) and npm. From the repository root, run
 
 ```sh
 npm ci
@@ -15,7 +15,18 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). The initial build needs network access for Google Fonts. The home page requires no API key.
 
-## Build and test
+## Checks
+
+Every pull request and push to `main` runs Typecheck, Lint and Build in the `checks` job. The build needs no secrets. To run the same checks locally with Node.js 22, use
+
+```sh
+npm ci
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Browser checks
 
 ```sh
 npm run build
@@ -30,19 +41,20 @@ Run `npm start` after building to preview the production site manually.
 
 | Area | Files |
 | --- | --- |
-| Entrance and scroll progress | `app/page.tsx`, `app/Hero.tsx`, `app/progress.ts` |
+| Index and reading pages | `app/page.tsx`, `app/work/ReadingPage.tsx` |
+| Entrance and scroll progress | `app/museum/page.tsx`, `app/Hero.tsx`, `app/progress.ts` |
 | SVG portrait reveal | `app/LiquidPortrait.tsx`, `public/nifemi-portrait-{bw,colour}.jpg` |
 | Navigation and contact links | `app/Nav.tsx`, `app/usePageMenu.ts` |
 | Wing posters and GSAP timelines | `app/WingCards.tsx`, `app/wingAnimations.ts` |
 | Shared controls and design tokens | `app/Buttons.tsx`, `app/globals.css` |
 | CV download | [Nifemi_Adetiba_CV.pdf](public/Nifemi_Adetiba_CV.pdf) |
 
-Keep the two portrait images aligned at 1440 × 1800 pixels. If the CV filename changes, update the shared download link in `app/Nav.tsx`.
+Keep the two portrait images aligned at 1440 × 1800 pixels. If the CV filename changes, update the shared download link in `content/site.ts`.
 
 ## Hallway and case studies
 
-The four posters currently link to the empty `#hallway` section. The future 3D hallway can use `useEntranceProgress()` to follow the entrance transition from 0 to 1.
+At `/museum`, scroll past the entrance to explore the four doors in `app/hallway`. Use the arrow keys to look around or select a wing from the menu.
 
-The case-study layout at `app/work/[slug]/layout.tsx` includes Doherty, a guide that answers questions using the portfolio notes in `app/api/doherty/doherty-context.md`. Individual case-study pages are still to come.
+The three project galleries and the redesign studio live under `app/wings`. The six case studies share the wall layout, exhibit frames and Doherty guide in `app/gallery`. Edit the typed studies in `content/wings` and `content/teardowns`. Missing copy and exhibits are marked TODO.
 
 To enable live answers, set `GROQ_API_KEY` in an untracked `.env.local` file or in the deployment environment. Optionally set `GROQ_MODEL` to override the server default. Keep these settings server-side.

@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { motion, useReducedMotion, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import LiquidPortrait from "./LiquidPortrait";
-import { useEntranceProgress } from "./progress";
 import s from "./hero.module.css";
 
 function Sweep() {
@@ -59,11 +58,10 @@ function Sweep() {
   );
 }
 
-function ScrollCue() {
-  const reduced = useReducedMotion();
+function ScrollCue({ reduced }: { reduced: boolean }) {
   return (
     <div className={`${s.cue} label`}>
-      Scroll to view
+      Scroll to enter
       <motion.span
         animate={{ y: reduced ? 0 : [0, 6, 0] }}
         transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
@@ -76,8 +74,7 @@ function ScrollCue() {
 
 const name = "Nifemi Adetiba";
 
-function HeroName() {
-  const reduced = useReducedMotion();
+function HeroName({ reduced }: { reduced: boolean }) {
   return (
     <>
       {Array.from(name, (letter, i) => (
@@ -109,9 +106,7 @@ function HeroName() {
   );
 }
 
-export default function Hero() {
-  const reduced = useReducedMotion();
-  const scale = useTransform(useEntranceProgress(), [0, 1], [1, 0.92]);
+export default function Hero({ reduced }: { reduced: boolean }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const portrait = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
@@ -147,26 +142,21 @@ export default function Hero() {
   return (
     <div className={s.hero}>
       <Sweep />
-      <motion.div
-        className={s.group}
-        style={{ scale: reduced ? 1 : scale }}
-        initial="hidden"
-        animate="visible"
-      >
+      <motion.div className={s.group} initial="hidden" animate="visible">
         <h1 ref={heading} className={s.name} aria-label={name}>
-          <HeroName />
+          <HeroName reduced={reduced} />
         </h1>
         <div ref={portrait} className={s.print}>
           <LiquidPortrait />
           <div className={s.clip} aria-hidden="true">
             <div ref={copy} className={s.name}>
-              <HeroName />
+              <HeroName reduced={reduced} />
             </div>
           </div>
         </div>
         <p>Product designer ✦ Fintech ✦ SaaS</p>
       </motion.div>
-      <ScrollCue />
+      <ScrollCue reduced={reduced} />
     </div>
   );
 }

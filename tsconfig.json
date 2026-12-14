@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2017",
+    "types": ["node", "next", "next/image-types/global"],
     "lib": [
       "dom",
       "dom.iterable",

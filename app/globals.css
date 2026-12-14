@@ -1,5 +1,5 @@
 :root {
-  --ease: cubic-bezier(.7, 0, .2, 1);
+  --ease: cubic-bezier(0.7, 0, 0.2, 1);
   --night: #1e1e1e;
   --ink: #1e1e1e;
   --graphite: #57554f;
@@ -51,4 +51,39 @@ button {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
+}
+
+:root {
+  --pad: #d9d7d2;
+  --dots: radial-gradient(circle, rgba(30, 30, 30, 0.2) 1px, transparent 1.4px);
+}
+html::after,
+.arrival {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+}
+html[data-leaving]::after {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-leaving]::after {
+    transition: opacity 0.5s var(--ease);
+  }
+  .arrival {
+    animation: lightsUp 1.2s var(--ease) both;
+  }
+}
+@keyframes lightsUp {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }

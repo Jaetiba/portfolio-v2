@@ -1,3 +1,5 @@
+import { checkIndex } from "./index-check.mjs";
+import { checkGallery } from "./gallery-check.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -18,6 +20,8 @@ try {
     args: ["--enable-unsafe-swiftshader"],
   });
 
+  await checkIndex(browser, "http://127.0.0.1:3189");
+  await checkGallery(browser, "http://127.0.0.1:3189");
   for (const width of [320, 1440, 390]) {
     const mobile = width < 760;
     const page = await browser.newPage({
@@ -26,7 +30,7 @@ try {
       reducedMotion: width === 320 ? "reduce" : "no-preference",
     });
     page.on("pageerror", console.error);
-    await page.goto("http://127.0.0.1:3189");
+    await page.goto("http://127.0.0.1:3189/museum");
     async function checkName() {
       const aligned = await page.evaluate(() => {
         const title = document.querySelector("#entrance h1");
@@ -153,9 +157,37 @@ try {
     }
     if (reduced) assert.deepEqual(await position(), start);
     else assert.notDeepEqual(await position(), start);
-    const button = page.getByRole("button", { name: "Menu", exact: true });
+    const button = page.getByRole("button", { name: "Open menu", exact: true });
     const cv = page.getByRole("link", { name: "Download CV" });
+    async function checkToggle(toggle, label, delay) {
+      const result = await toggle.evaluate((el) => {
+        const strokes = [...el.querySelectorAll("i,path")];
+        const letters = [...el.querySelectorAll("[data-c]")];
+        return {
+          label: letters.map((letter) => letter.dataset.c).join(""),
+          icon: strokes.map((node) => getComputedStyle(node).animationDelay),
+          roll: letters.map((node) => getComputedStyle(node).transitionDelay),
+          animated: strokes.some(
+            (node) => getComputedStyle(node).animationName !== "none",
+          ),
+        };
+      });
+      assert.equal(result.label, label);
+      assert.equal(result.animated, !reduced);
+      assert.deepEqual(result.icon, ["0s", reduced ? "0s" : delay]);
+      assert.deepEqual(
+        result.roll,
+        Array.from(label, (_, i) => (reduced ? 0 : (i * 18) / 1000) + "s"),
+      );
+    }
     await button.focus();
+    await page.keyboard.press("Tab");
+    assert.equal(
+      await page.evaluate(() =>
+        document.activeElement?.getAttribute("aria-label"),
+      ),
+      "Index",
+    );
     await page.keyboard.press("Tab");
     await page.waitForTimeout(800);
     assert.deepEqual(
@@ -172,7 +204,7 @@ try {
       reduced ? [true, 11, 0, 0, -18] : [true, 11, 18, 18, 0],
     );
     const back = page.getByRole("button", { name: "Back to home" });
-    const close = page.getByRole("button", { name: "Close", exact: true });
+    const close = page.getByRole("button", { name: "Close menu", exact: true });
     const menu = page.locator("#menu");
     async function tucked(lift = 0) {
       const { width: w, height: h } = page.viewportSize();
@@ -194,8 +226,12 @@ try {
       assert.ok(await button.evaluate((el) => el === document.activeElement));
       assert.equal(await page.evaluate(() => document.body.style.overflow), "");
     }
-    await button.click();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Shift+Tab");
+    await checkToggle(button, "Menu", "0.09s");
+    await page.keyboard.press("Enter");
     await page.waitForTimeout(reduced ? 50 : 1800);
+    await checkToggle(close, "Close", "0.1s");
     await tucked();
     const cards = menu.locator("a[data-active]");
     assert.equal(await cards.count(), 4);
@@ -246,8 +282,8 @@ try {
       assert.equal(await cards.nth(2).getAttribute("data-active"), "true");
     await close.click();
     await closed();
-    await page.evaluate(() => window.scrollTo(0, innerHeight + 50));
-    await page.waitForSelector("button[data-fixed=true]");
+    await page.evaluate(() => window.scrollTo(0, innerHeight * 7.6));
+    await page.waitForSelector("[data-fixed=true] button");
     const before = await page.evaluate(() => scrollY);
     await button.click();
     await page.waitForTimeout(reduced ? 50 : 1800);

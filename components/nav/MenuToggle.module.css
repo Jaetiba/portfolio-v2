@@ -1,0 +1,74 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font: 500 15px var(--body);
+  color: currentColor;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.icon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  overflow: hidden;
+}
+.icon i {
+  position: absolute;
+  inset: 7px 1px auto;
+  height: 1.8px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.icon i:nth-child(2) {
+  top: 13px;
+}
+.icon path {
+  stroke-dasharray: 18;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toggle:is(:hover, :focus-visible) .icon i {
+    animation: slide 0.62s var(--ease) both;
+  }
+  .toggle:is(:hover, :focus-visible) .icon i:nth-child(2) {
+    animation-delay: 0.09s;
+  }
+  .toggle:is(:hover, :focus-visible) .icon path {
+    animation: redraw 0.6s var(--ease) both;
+  }
+  .toggle:is(:hover, :focus-visible) .icon path:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+}
+@keyframes slide {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(115%);
+  }
+  45.01% {
+    transform: translateX(-115%);
+  }
+}
+@keyframes redraw {
+  0%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+  45% {
+    stroke-dashoffset: -18;
+  }
+  45.01% {
+    stroke-dashoffset: 18;
+  }
+}

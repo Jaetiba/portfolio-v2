@@ -3,13 +3,15 @@ import { gsap } from "gsap";
 import s from "./nav.module.css";
 
 export function usePageMenu() {
-  const [open, setOpen] = useState(false);
+  const [snapshot, setSnapshot] = useState<{
+    height: number;
+    y: number;
+  } | null>(null);
+  const open = snapshot !== null;
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
   const page = useRef<HTMLDivElement>(null);
-  const session = useRef<{ y: number; height: number; wing: boolean } | null>(
-    null,
-  );
+  const session = useRef<{ y: number; height: number } | null>(null);
   const reverse = useRef<() => void>(() => {});
 
   function show() {
@@ -17,9 +19,8 @@ export function usePageMenu() {
     session.current = {
       y: window.scrollY,
       height: page.current!.offsetHeight,
-      wing: false,
     };
-    setOpen(true);
+    setSnapshot(session.current);
   }
 
   useLayoutEffect(() => {
@@ -29,7 +30,6 @@ export function usePageMenu() {
       session.current = null;
       window.scrollTo({ top: saved.y, behavior: "instant" });
       trigger.current?.focus({ preventScroll: true });
-      if (saved.wing) window.location.hash = "hallway";
       return;
     }
 
@@ -49,13 +49,21 @@ export function usePageMenu() {
 
     let closing = false;
     let lift: gsap.core.Tween | undefined;
-    const finish = () => setOpen(false);
+    const finish = () => setSnapshot(null);
+    const shadow =
+      "0 0 0 1px rgba(30,30,30,.25), 0 -12px 40px rgba(30,30,30,.18)";
     function build() {
       const styles = getComputedStyle(menu);
       const gap = parseFloat(styles.getPropertyValue("--edge"));
       const peek =
         (innerHeight * parseFloat(styles.getPropertyValue("--peek"))) / 100;
       const scale = (innerWidth - 2 * gap) / innerWidth;
+      if (reduced.matches) {
+        wrapper.style.transform = `translateY(${innerHeight - peek}px) scale(${scale})`;
+        wrapper.style.borderRadius = `${6 / scale}px`;
+        wrapper.style.boxShadow = shadow;
+        return null;
+      }
       const intro = {
         opacity: 1,
         y: 0,
@@ -74,8 +82,7 @@ export function usePageMenu() {
             scale,
             y: innerHeight - peek,
             borderRadius: 6 / scale,
-            boxShadow:
-              "0 0 0 1px rgba(30,30,30,.25), 0 -12px 40px rgba(30,30,30,.18)",
+            boxShadow: shadow,
             duration: 1.15,
           },
           0,
@@ -90,11 +97,10 @@ export function usePageMenu() {
         .to(pill, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.9);
     }
     let timeline = build();
-    if (reduced.matches) timeline.progress(1);
-    else timeline.play();
+    timeline?.play();
 
     function hover(up: boolean) {
-      if (reduced.matches || closing || timeline.progress() !== 1) return;
+      if (reduced.matches || closing || timeline?.progress() !== 1) return;
       lift?.kill();
       lift = gsap.to(wrapper, {
         "--lift": up ? "-14px" : "0px",
@@ -108,15 +114,17 @@ export function usePageMenu() {
       if (closing) return;
       leave();
       closing = true;
-      if (reduced.matches || timeline.time() === 0) finish();
+      if (!timeline || reduced.matches || timeline.time() === 0) finish();
       else timeline.timeScale(1.35).reverse();
     };
     function resize() {
       if (closing) return;
       lift?.kill();
       wrapper.style.removeProperty("--lift");
-      timeline.revert();
-      timeline = build().progress(1);
+      timeline?.revert();
+      wrapper.removeAttribute("style");
+      timeline = build();
+      timeline?.progress(1);
     }
     function keys(e: KeyboardEvent) {
       if (e.key === "Escape") reverse.current();
@@ -131,15 +139,17 @@ export function usePageMenu() {
     }
     wrapper.addEventListener("mouseenter", enter);
     wrapper.addEventListener("mouseleave", leave);
+    reduced.addEventListener("change", resize);
     window.addEventListener("resize", resize);
     document.addEventListener("keydown", keys);
     return () => {
       wrapper.removeEventListener("mouseenter", enter);
       wrapper.removeEventListener("mouseleave", leave);
+      reduced.removeEventListener("change", resize);
       window.removeEventListener("resize", resize);
       document.removeEventListener("keydown", keys);
       lift?.kill();
-      timeline.revert();
+      timeline?.revert();
       wrapper.removeAttribute("style");
       document.body.style.overflow = overflow;
     };
@@ -151,12 +161,8 @@ export function usePageMenu() {
     panel,
     page,
     show,
-    height: open ? session.current?.height : undefined,
-    offset: open ? -(session.current?.y ?? 0) : undefined,
+    height: snapshot?.height,
+    offset: snapshot ? -snapshot.y : undefined,
     close: () => reverse.current(),
-    visitWing: () => {
-      if (session.current) session.current.wing = true;
-      reverse.current();
-    },
   };
 }

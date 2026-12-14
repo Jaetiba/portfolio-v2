@@ -2,7 +2,7 @@
   --edge: 28px;
   position: fixed;
   right: var(--edge);
-  bottom: var(--edge);
+  bottom: calc(var(--plan-height, 0px) + 12px);
   z-index: 3;
   font-size: 14px;
 }
@@ -47,7 +47,7 @@
   right: 0;
   bottom: 52px;
   width: min(360px, 100vw - 2 * var(--edge));
-  max-height: calc(100dvh - 52px - 2 * var(--edge));
+  max-height: calc(100dvh - var(--plan-height, 0px) - 86px);
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--hairline);
